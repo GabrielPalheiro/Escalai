@@ -184,6 +184,27 @@ Times sorteados no escalai.com.br
 ### RN-11 — Configuração inicial
 Sem nada salvo: modo `byTeamCount`, `value = 2`.
 
+### Decisões de implementação (v1)
+
+Pontos que as regras acima não definiam e que o código fixou (cobertos por teste):
+
+- **`Previa`** é `{ texto: string; valida: boolean }`. `valida` é `false` quando falta gente ou a
+  configuração é inválida (a interface usa isso para desabilitar **Sortear**).
+- **Textos extras da prévia (RN-08):** modo por times com poucos jogadores → `Falta 1 jogador para 4 times` /
+  `Faltam 2 jogadores para 4 times`; tamanhos iguais → `2 times: 5 e 5`; valor fora da faixa →
+  `Escolha de 2 a 8 times` / `Escolha de 2 a 20 jogadores por time`. Com 0 jogadores, em qualquer modo:
+  `Cole a lista para começar`.
+- **Configuração inválida (RN-04/05):** `value` não inteiro ou fora da faixa (2–8 ou 2–20) retorna
+  `configuracaoInvalida`, checado **antes** de `jogadoresInsuficientes`.
+- **Ordem em `lerLista`:** limpar → cortar em 40 → remover duplicados → limitar a 100. O aviso `cortado`
+  carrega o nome já cortado; o aviso `duplicado` carrega o nome descartado. Duplicados não consomem vaga
+  das 100. Os `id` (`j1`, `j2`…) são gerados só para os jogadores mantidos.
+- **Cabeçalho sem número** (ex.: `Lista do jogo:`) é lido como nome de jogador; o usuário remove o chip
+  com **×** antes de sortear.
+- **Data do WhatsApp (RN-09):** `dd/MM` calculada com `Intl.DateTimeFormat` em `America/Sao_Paulo`,
+  independente do fuso da máquina.
+- **Aleatoriedade:** `criarRngComSemente` usa mulberry32 com rejeição (sem viés de módulo). O `Rng` de
+  produção (`rngCripto`) fica para `lib/`.
 ---
 
 ## 4. Cores dos times
