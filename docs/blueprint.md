@@ -261,7 +261,7 @@ Detalhado em `docs/roadmap.md`.
 | 4 | Anúncios no ar: ligar a flag, mensagem de consentimento, medir RPM | após aprovação |
 
 **Meta mínima para terça:** Fatia 1 publicada. A Fatia 2 pode ser cortada para depois sem
-prejudicar o jogo: o endereço `*.pages.dev` da Cloudflare já funciona.
+prejudicar o jogo: o endereço `*.workers.dev` da Cloudflare já funciona.
 
 ---
 
@@ -279,6 +279,7 @@ prejudicar o jogo: o endereço `*.pages.dev` da Cloudflare já funciona.
 | 008 | Guias em MDX no repositório | CMS externo | Sem custo, versionado, gerado no build |
 | 009 | Cloudflare Web Analytics | Google Analytics | Sem cookie, sem banner, gratuito |
 | 010 | Domínio próprio `.com.br` | Subdomínio gratuito | Confiança, SEO e chance maior de aprovação no AdSense |
+| 011 | Worker de assets estáticos (`wrangler.jsonc` apontando para `out/`) | Cloudflare Pages; OpenNext (modo servidor) | O wrangler 4 sem configuração detecta Next.js e roda o OpenNext, que não serve a um export estático; o Worker só de assets publica `out/` direto |
 
 ---
 

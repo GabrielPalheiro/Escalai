@@ -34,7 +34,7 @@ ferramental de qualidade funcionando.
       preview por PR (ver `docs/primeiros-passos.md`)
 - [x] `layout.tsx` com `lang="pt-BR"`, título e descrição
 
-**Pronto quando:** a URL `*.pages.dev` mostra a página inicial e um PR gera preview automaticamente.
+**Pronto quando:** a URL `*.workers.dev` mostra a página inicial e um PR gera preview automaticamente.
 
 ---
 
@@ -95,7 +95,7 @@ no grupo.
 
 **Pronto quando:** o link `https://escalai.com.br` é mandado no grupo da pelada.
 
-> Se o tempo apertar, esta fatia vai para depois de terça. O jogo funciona com a URL `*.pages.dev`.
+> Se o tempo apertar, esta fatia vai para depois de terça. O jogo funciona com a URL `*.workers.dev`.
 
 ---
 
