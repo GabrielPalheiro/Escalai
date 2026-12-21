@@ -14,7 +14,7 @@
 
 > Se `escalai.com.br` estiver ocupado: avalie `escalai.app` ou `escalaai.com.br`, registre a decisão
 > em `docs/blueprint.md` §8 e troque o domínio nos documentos (inclusive no texto do WhatsApp, RN-09).
-> O projeto segue igual com a URL `*.pages.dev` enquanto isso.
+> O projeto segue igual com a URL `*.workers.dev` enquanto isso.
 
 ---
 
@@ -125,25 +125,30 @@ Ao terminar cada fatia:
 
 ## 5. Publicar na Cloudflare
 
+O site é estático e sai como um **Worker só de assets** (`wrangler.jsonc` aponta para `out/`).
+Não usar OpenNext nem o caminho "Pages".
+
 1. Crie uma conta gratuita em **cloudflare.com** (confira os termos do plano gratuito ao criar).
-2. **Workers & Pages → Create → Pages → Connect to Git** → autorize o GitHub → escolha `escalai`.
+2. **Workers & Pages → Create → Import a repository** (Worker conectado ao GitHub) → autorize o
+   GitHub → escolha `Escalai`.
 3. Configuração de build:
 
    | Campo | Valor |
    |---|---|
-   | Framework preset | Next.js (Static HTML Export) |
-   | Build command | `pnpm build` |
-   | Build output directory | `out` |
    | Production branch | `main` |
+   | Root directory | `/` |
+   | Build command | `pnpm run build` |
+   | Deploy command | `pnpm wrangler deploy` |
    | Variável `NODE_VERSION` | a mesma major do seu `node -v` |
    | Variável `NEXT_PUBLIC_ADS_ENABLED` | `false` |
 
-4. **Save and Deploy.** Em um ou dois minutos o site está em `https://escalai.pages.dev`
-   (ou um nome parecido, se esse já existir).
-5. A partir daí: merge na `main` publica em produção; cada PR ganha uma URL de preview.
+4. **Save and Deploy.** Em um ou dois minutos o site está em `https://escalai.<sua-conta>.workers.dev`.
+5. A partir daí: merge na `main` publica em produção; os PRs geram versões de preview do Worker.
+
+> Se o log mostrar "Detected Project Settings" ou `@opennextjs/cloudflare`, o `wrangler.jsonc` não
+> está sendo lido: confira se ele está na raiz e se `next.config.ts` tem `output: 'export'`.
 
 ---
-
 ## 6. Domínio próprio (Fatia 2)
 
 1. Na Cloudflare: **Add a domain** → `escalai.com.br` → plano **Free**. Ela mostra dois
