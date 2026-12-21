@@ -14,7 +14,10 @@ function sortear(n: number, settings: DrawSettings) {
 function tamanhos(n: number, settings: DrawSettings) {
   const r = sortear(n, settings);
   if (!r.ok) throw new Error("esperava sucesso");
-  return { times: r.draw.teams.map((t) => t.jogadores.length), fora: r.draw.bench.length };
+  return {
+    times: r.draw.teams.map((t) => t.jogadores.length),
+    fora: r.draw.bench.length,
+  };
 }
 
 describe("sortearTimes — RN-04 (byTeamCount)", () => {
@@ -36,15 +39,20 @@ describe("sortearTimes — RN-04 (byTeamCount)", () => {
   });
 
   it("aceita exatamente 1 jogador por time", () => {
-    expect(tamanhos(8, { mode: "byTeamCount", value: 8 }).times).toEqual([1, 1, 1, 1, 1, 1, 1, 1]);
+    expect(tamanhos(8, { mode: "byTeamCount", value: 8 }).times).toEqual([
+      1, 1, 1, 1, 1, 1, 1, 1,
+    ]);
   });
 
-  it.each([0, 1, 9, -2, 2.5, Number.NaN])("value %s é configuracaoInvalida (2 a 8)", (value) => {
-    expect(sortear(20, { mode: "byTeamCount", value })).toEqual({
-      ok: false,
-      erro: { tipo: "configuracaoInvalida", campo: "value", min: 2, max: 8 },
-    });
-  });
+  it.each([0, 1, 9, -2, 2.5, Number.NaN])(
+    "value %s é configuracaoInvalida (2 a 8)",
+    (value) => {
+      expect(sortear(20, { mode: "byTeamCount", value })).toEqual({
+        ok: false,
+        erro: { tipo: "configuracaoInvalida", campo: "value", min: 2, max: 8 },
+      });
+    },
+  );
 
   it("distribui em rodízio na ordem sorteada, com numero e cor fixos", () => {
     const jogadores = jogadoresDe(5);
@@ -72,7 +80,12 @@ describe("sortearTimes — RN-04 (byTeamCount)", () => {
   it("usa todos os jogadores uma única vez e não altera a entrada", () => {
     const jogadores = jogadoresDe(13);
     const copia = [...jogadores];
-    const r = sortearTimes(jogadores, { mode: "byTeamCount", value: 4 }, criarRngComSemente(9), agora);
+    const r = sortearTimes(
+      jogadores,
+      { mode: "byTeamCount", value: 4 },
+      criarRngComSemente(9),
+      agora,
+    );
     if (!r.ok) throw new Error("esperava sucesso");
     const ids = r.draw.teams.flatMap((t) => t.jogadores.map((j) => j.id)).sort();
     expect(ids).toEqual(copia.map((j) => j.id).sort());
@@ -97,12 +110,15 @@ describe("sortearTimes — RN-05 (byTeamSize)", () => {
     });
   });
 
-  it.each([0, 1, 21, -5, 5.5, Number.NaN])("value %s é configuracaoInvalida (2 a 20)", (value) => {
-    expect(sortear(50, { mode: "byTeamSize", value })).toEqual({
-      ok: false,
-      erro: { tipo: "configuracaoInvalida", campo: "value", min: 2, max: 20 },
-    });
-  });
+  it.each([0, 1, 21, -5, 5.5, Number.NaN])(
+    "value %s é configuracaoInvalida (2 a 20)",
+    (value) => {
+      expect(sortear(50, { mode: "byTeamSize", value })).toEqual({
+        ok: false,
+        erro: { tipo: "configuracaoInvalida", campo: "value", min: 2, max: 20 },
+      });
+    },
+  );
 
   it("blocos na ordem sorteada; o resto vai para o banco na mesma ordem", () => {
     const r = sortearTimes(

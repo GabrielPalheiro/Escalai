@@ -26,14 +26,20 @@ export function sortearTimes(
   const { min, max } = FAIXA_POR_MODO[mode];
 
   if (!Number.isInteger(value) || value < min || value > max) {
-    return { ok: false, erro: { tipo: "configuracaoInvalida", campo: "value", min, max } };
+    return {
+      ok: false,
+      erro: { tipo: "configuracaoInvalida", campo: "value", min, max },
+    };
   }
 
   const atual = jogadores.length;
 
   if (mode === "byTeamCount") {
     if (atual < value) {
-      return { ok: false, erro: { tipo: "jogadoresInsuficientes", minimo: value, atual } };
+      return {
+        ok: false,
+        erro: { tipo: "jogadoresInsuficientes", minimo: value, atual },
+      };
     }
     const teams = criarTimes(value);
     embaralhar(jogadores, rng).forEach((jogador, i) => {
@@ -44,7 +50,10 @@ export function sortearTimes(
 
   const timesCompletos = Math.min(Math.floor(atual / value), LIMITE_DE_TIMES);
   if (timesCompletos < 2) {
-    return { ok: false, erro: { tipo: "jogadoresInsuficientes", minimo: 2 * value, atual } };
+    return {
+      ok: false,
+      erro: { tipo: "jogadoresInsuficientes", minimo: 2 * value, atual },
+    };
   }
   const sorteados = embaralhar(jogadores, rng);
   const teams = criarTimes(timesCompletos).map((time, i) => ({

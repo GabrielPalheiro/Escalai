@@ -9,7 +9,11 @@ const sorteadoEm = new Date("2026-12-23T01:30:00.000Z");
 const semBanco: Draw = {
   teams: [
     { numero: 1, cor: "azul", jogadores: [p("João", 1), p("Pedro", 2), p("Lucas", 3)] },
-    { numero: 2, cor: "vermelho", jogadores: [p("Rafa", 4), p("Bruno", 5), p("Caio", 6)] },
+    {
+      numero: 2,
+      cor: "vermelho",
+      jogadores: [p("Rafa", 4), p("Bruno", 5), p("Caio", 6)],
+    },
   ],
   bench: [],
   settings: { mode: "byTeamSize", value: 3 },
@@ -95,8 +99,12 @@ describe("formatarParaWhatsApp — RN-09", () => {
   it("data no fuso de São Paulo mesmo perto da virada do dia", () => {
     const antes = { ...semBanco, sorteadoEm: new Date("2026-12-23T02:59:00.000Z") };
     const depois = { ...semBanco, sorteadoEm: new Date("2026-12-23T03:00:00.000Z") };
-    expect(formatarParaWhatsApp(antes).split("\n")[0]).toBe("⚽ *Times sorteados* — 22/12");
-    expect(formatarParaWhatsApp(depois).split("\n")[0]).toBe("⚽ *Times sorteados* — 23/12");
+    expect(formatarParaWhatsApp(antes).split("\n")[0]).toBe(
+      "⚽ *Times sorteados* — 22/12",
+    );
+    expect(formatarParaWhatsApp(depois).split("\n")[0]).toBe(
+      "⚽ *Times sorteados* — 23/12",
+    );
   });
 
   it("não inclui links nem parâmetros além do texto fixo", () => {

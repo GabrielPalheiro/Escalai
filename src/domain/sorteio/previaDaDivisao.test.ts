@@ -37,7 +37,9 @@ describe("previaDaDivisao — RN-08", () => {
   });
 
   it("tamanhos iguais no modo por times", () => {
-    expect(previaDaDivisao(10, { mode: "byTeamCount", value: 2 }).texto).toBe("2 times: 5 e 5");
+    expect(previaDaDivisao(10, { mode: "byTeamCount", value: 2 }).texto).toBe(
+      "2 times: 5 e 5",
+    );
   });
 
   it("limita a 8 times no modo por tamanho", () => {

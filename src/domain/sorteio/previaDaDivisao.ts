@@ -28,7 +28,9 @@ export function previaDaDivisao(quantidade: number, settings: DrawSettings): Pre
     }
     const base = Math.floor(quantidade / value);
     const comExtra = quantidade % value;
-    const tamanhos = Array.from({ length: value }, (_, i) => (i < comExtra ? base + 1 : base));
+    const tamanhos = Array.from({ length: value }, (_, i) =>
+      i < comExtra ? base + 1 : base,
+    );
     return valido(`${value} times: ${listarTamanhos(tamanhos)}`);
   }
 
